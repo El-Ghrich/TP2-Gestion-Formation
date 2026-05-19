@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Confirmer l'inscription{% endblock %}
+
+{% block content %}
+<div style="max-width:480px; margin:3rem auto;">
+    <div class="card" style="text-align:center;">
+        <div style="font-size:3rem; margin-bottom:1rem;">🎓</div>
+        <h2>Confirmer l'inscription</h2>
+        <p style="color:#555; margin:1.5rem 0; line-height:1.6;">
+            Voulez-vous vraiment vous inscrire à la formation<br>
+            <strong style="color:#1a237e; font-size:1.1rem;">« {{ formation.titre }} »</strong> ?
+        </p>
+        <div style="background:#f5f5f5; border-radius:8px; padding:1rem; margin-bottom:1.5rem; font-size:.9rem; color:#555;">
+            <span>⏱ Durée : <strong>{{ formation.duree }} h</strong></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span>💰 Prix : <strong>{{ formation.prix }} DZD</strong></span>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div style="display:flex; gap:.8rem; justify-content:center;">
+                <button type="submit" class="btn btn-success">✔ Oui, m'inscrire</button>
+                <a href="{% url 'etudiants:liste_formations' %}" class="btn btn-secondary">✘ Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

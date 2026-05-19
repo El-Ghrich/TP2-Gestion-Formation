@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div style="max-width:420px; margin:4rem auto;">
+    <div class="card">
+        <h2 style="text-align:center;">🔐 Connexion</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <small style="color:#e53935;">{{ field.errors|join:", " }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width:100%;">Se connecter</button>
+        </form>
+        <p style="text-align:center; margin-top:1.2rem; font-size:.9rem; color:#757575;">
+            Pas encore de compte ?
+            <a href="{% url 'etudiants:register' %}" style="color:#3f51b5; font-weight:600;">Créer un compte étudiant</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

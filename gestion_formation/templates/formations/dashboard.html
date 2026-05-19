@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de Bord Administrateur{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h2>🗂️ Catalogue des Formations</h2>
+        <a href="{% url 'formations:create' %}" class="btn btn-primary">+ Ajouter une Formation</a>
+    </div>
+
+    {% if formations %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Titre</th>
+                    <th>Durée (h)</th>
+                    <th>Prix (DZD)</th>
+                    <th>Inscrits</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in formations %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td><strong>{{ f.titre }}</strong></td>
+                    <td>{{ f.duree }}</td>
+                    <td>{{ f.prix }}</td>
+                    <td>{{ f.etudiants.count }}</td>
+                    <td>
+                        <a href="{% url 'formations:edit' f.pk %}" class="btn btn-warning">Modifier</a>
+                        <a href="{% url 'formations:delete' f.pk %}" class="btn btn-danger">Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color:#757575; text-align:center; padding:2rem;">Aucune formation. Commencez par en ajouter une.</p>
+    {% endif %}
+</div>
+{% endblock %}

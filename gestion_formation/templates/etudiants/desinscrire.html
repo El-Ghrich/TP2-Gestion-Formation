@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Confirmer la désinscription{% endblock %}
+
+{% block content %}
+<div style="max-width:480px; margin:3rem auto;">
+    <div class="card" style="text-align:center;">
+        <div style="font-size:3rem; margin-bottom:1rem;">⚠️</div>
+        <h2 style="color:#e53935;">Confirmer la désinscription</h2>
+        <p style="color:#555; margin:1.5rem 0; line-height:1.6;">
+            Voulez-vous vraiment vous désinscrire de la formation<br>
+            <strong style="color:#1a237e; font-size:1.1rem;">« {{ formation.titre }} »</strong> ?
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            <div style="display:flex; gap:.8rem; justify-content:center;">
+                <button type="submit" class="btn btn-danger">✔ Oui, me désinscrire</button>
+                <a href="{% url 'etudiants:liste_formations' %}" class="btn btn-secondary">✘ Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

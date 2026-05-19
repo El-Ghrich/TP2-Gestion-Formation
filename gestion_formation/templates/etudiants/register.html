@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Créer un compte Étudiant{% endblock %}
+
+{% block content %}
+<div style="max-width:480px; margin:3rem auto;">
+    <div class="card">
+        <h2 style="text-align:center;">📋 Inscription Étudiant</h2>
+        <p style="text-align:center; color:#757575; margin-bottom:1.5rem; font-size:.9rem;">
+            Créez votre compte pour accéder aux formations.
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <small style="color:#e53935; display:block; margin-top:.3rem;">
+                            {{ field.errors|join:", " }}
+                        </small>
+                    {% endif %}
+                    {% if field.help_text %}
+                        <small style="color:#9e9e9e; display:block; margin-top:.3rem;">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-success" style="width:100%; margin-top:.5rem;">
+                Créer mon compte
+            </button>
+        </form>
+        <p style="text-align:center; margin-top:1.2rem; font-size:.9rem; color:#757575;">
+            Déjà un compte ?
+            <a href="{% url 'etudiants:login' %}" style="color:#3f51b5; font-weight:600;">Se connecter</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

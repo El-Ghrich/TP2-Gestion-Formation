@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer la Formation{% endblock %}
+
+{% block content %}
+<div style="max-width:480px; margin:0 auto;">
+    <div class="card" style="text-align:center;">
+        <h2 style="color:#e53935;">⚠️ Confirmer la Suppression</h2>
+        <p style="margin:1.5rem 0; color:#555;">
+            Voulez-vous vraiment supprimer la formation <strong>« {{ formation.titre }} »</strong> ?<br>
+            <small style="color:#e53935;">Cette action est irréversible.</small>
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            <div style="display:flex; gap:.8rem; justify-content:center;">
+                <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+                <a href="{% url 'formations:dashboard' %}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Formations Disponibles{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📚 Formations Disponibles</h2>
+
+    {% if etudiant and etudiant.formation %}
+    <div
+        style="background:#e8f5e9; border-left:4px solid #43a047; padding:.85rem 1.2rem; border-radius:6px; margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+        <span>
+            ✅ Inscrit(e) à : <strong>{{ etudiant.formation.titre }}</strong>
+        </span>
+        <a href="{% url 'etudiants:desinscrire' %}" class="btn btn-danger" style="font-size:.8rem; padding:.4rem 1rem;">
+            Se désinscrire
+        </a>
+    </div>
+    {% endif %}
+
+    {% if formations %}
+    <table>
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Durée (h)</th>
+                <th>Prix (DZD)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in formations %}
+            <tr>
+                <td><strong>{{ f.titre }}</strong></td>
+                <td>{{ f.duree }} h</td>
+                <td>{{ f.prix }}</td>
+                <td>
+                    {% if etudiant and etudiant.formation %}
+                    {% if etudiant.formation == f %}
+                    <span class="badge badge-etudiant">✔ Votre formation</span>
+                    {% else %}
+                    <span style="color:#bdbdbd; font-size:.85rem;">Déjà inscrit(e)</span>
+                    {% endif %}
+                    {% else %}
+                    <a href="{% url 'etudiants:inscrire' f.pk %}" class="btn btn-success">S'inscrire</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#757575; text-align:center; padding:2rem;">Aucune formation disponible pour le moment.</p>
+    {% endif %}
+</div>
+{% endblock %}
